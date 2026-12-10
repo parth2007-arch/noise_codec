@@ -1,0 +1,5 @@
+# Noise Codec
+
+Noise Codec is a lightweight C++17 command-line tool that hides any photo inside a procedural black-and-white organic noise image and restores it back without any quality loss. Instead of decoding the input photo into raw pixels, the program reads the file directly as a binary stream, compresses it losslessly using `zlib`, and attaches an 8-byte size header. It then generates a seeded, blotchy noise texture and embeds the compressed bits into the Least Significant Bits (LSBs) of the image's RGB channels using `stb_image` and `stb_image_write`.
+
+During decoding, the tool extracts those hidden bits, decompresses the payload, and reconstructs a bit-for-bit identical copy of the original file. To preserve the hidden data, the encoded output must remain an untouched PNG, as lossy formats like JPEG alter the pixel bits. Built with minimal dependencies, this project explores lossless binary steganography inside procedural noise.
